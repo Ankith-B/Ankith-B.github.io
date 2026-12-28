@@ -1,164 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cure A Disease | Nonprofit research organization</title>
-<meta name="description" content="Cure A Disease is an independent nonprofit research organization working toward cures for diseases that still have none.">
-<meta property="og:title" content="Cure A Disease">
-<meta property="og:description" content="An independent nonprofit working toward cures for the diseases medicine has not yet solved.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#04080f">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20374%20390%22%3E%3Cg%20fill=%22none%22%20stroke-width=%2216%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M90%2074C96%2054%20128%2060%20142%2088C152%20108%20144%20132%20124%20152%22%20stroke=%22%232a62e0%22/%3E%3Cpath%20d=%22M160%2040C166%2064%20172%2084%20160%20104%22%20stroke=%22%234aa3ff%22/%3E%3Cpath%20d=%22M214%2040C206%2062%20196%2082%20190%20102%22%20stroke=%22%23a9defc%22/%3E%3Cpath%20d=%22M266%2062C250%2080%20240%2096%20224%20112%22%20stroke=%22%237cc6ff%22/%3E%3Cpath%20d=%22M150%20172C168%20142%20198%20122%20238%20119C268%20116%20298%20118%20312%20123%22%20stroke=%22%238fd3ff%22/%3E%3Cpath%20d=%22M200%20208C236%20178%20278%20166%20322%20163%22%20stroke=%22%235aaeff%22/%3E%3Cpath%20d=%22M104%20136C78%20150%2066%20190%2080%20236C88%20266%20108%20292%20130%20306%22%20stroke=%22%236cbcff%22/%3E%3Cpath%20d=%22M156%20190C112%20202%2098%20242%20120%20286C145%20332%20185%20352%20216%20356C252%20356%20276%20320%20288%20268C296%20236%20296%20212%20286%20188%22%20stroke=%22%232f6ff0%22/%3E%3Cpath%20d=%22M226%20214C224%20250%20214%20284%20198%20332M226%20236C206%20256%20190%20280%20180%20306M232%20222C256%20238%20266%20254%20268%20270M224%20272C236%20290%20240%20308%20238%20322%22%20stroke=%22%237ec8ff%22/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<title>Traced: every number in your paper, linked to its source</title>
+<meta name="description" content="Free, private, in-browser tool that logs each number in your paper or model with its source, checks it against the cited abstract or open full text, and exports the table for your supplement.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- Shared heart artwork: navy-to-teal, glossy, with vessels -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="logo" viewBox="0 0 374 390"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M90 74C96 54 128 60 142 88C152 108 144 132 124 152" stroke="#2a62e0"/><path d="M160 40C166 64 172 84 160 104" stroke="#4aa3ff"/><path d="M214 40C206 62 196 82 190 102" stroke="#a9defc"/><path d="M266 62C250 80 240 96 224 112" stroke="#7cc6ff"/><path d="M150 172C168 142 198 122 238 119C268 116 298 118 312 123" stroke="#8fd3ff"/><path d="M200 208C236 178 278 166 322 163" stroke="#5aaeff"/><path d="M104 136C78 150 66 190 80 236C88 266 108 292 130 306" stroke="#6cbcff"/><path d="M156 190C112 202 98 242 120 286C145 332 185 352 216 356C252 356 276 320 288 268C296 236 296 212 286 188" stroke="#2f6ff0"/><path d="M226 214C224 250 214 284 198 332M226 236C206 256 190 280 180 306M232 222C256 238 266 254 268 270M224 272C236 290 240 308 238 322" stroke="#7ec8ff"/><path d="M172 198C190 164 224 144 262 143C288 142 304 145 314 143" stroke="#bfe6ff"/><path d="M206 228C240 200 282 188 322 185" stroke="#8fd3ff"/><ellipse cx="314" cy="132" rx="6" ry="11" stroke="#bfe6ff" stroke-width="7"/><ellipse cx="322" cy="174" rx="6" ry="10" stroke="#8fd3ff" stroke-width="7"/></g></symbol></defs></svg>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site">
+<a class="skip" href="#ledger">Skip to the ledger</a>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#/" aria-label="Cure A Disease, home">
-      <svg class="mark" width="36" height="38" viewBox="0 0 374 390" aria-hidden="true"><use href="#logo"/></svg>
-      <span class="word">cure<i>a</i>disease</span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a class="link" href="#/" data-go="mission">Mission</a>
-      <a class="link" href="#/" data-go="research">Research</a>
-      <a class="link" href="#/" data-go="contact" id="navContact" hidden>Contact</a>
-      <span class="stats" id="stats" hidden>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="nVisits" class="n-blue" aria-label="Page visits">0</b></span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><b id="nAccounts" class="n-green" aria-label="Accounts">0</b></span>
-        <span id="todayWrap" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b id="nToday" class="n-white" aria-label="Visits today">0</b></span>
-      </span>
-      <span id="authSlot"></span>
-    </nav>
+    <h1>Traced</h1>
+    <p class="lede">Every number in your paper, linked to the line it came from.</p>
+    <p class="pitch">Log each input to a model or analysis with its source. Traced looks the number up in the cited abstract and, when it is open access, the full text. It flags values you marked as read in full text that it cannot find, numbers that appear but in the wrong context, and retracted papers. Export the table for your supplement.</p>
+    <ul class="facts">
+      <li>No account, no ads, no tracking. Your ledger stays in this browser.</li>
+      <li>Network requests go only to Europe PMC and Crossref, for the identifiers you enter.</li>
+      <li>A match is evidence, not proof. You still decide what you read.</li>
+    </ul>
   </div>
 </header>
 
-<main id="main">
-  <div id="home">
-    <section class="hero">
-      <div class="wrap grid">
-        <div class="copy">
-          <p class="eyebrow">Nonprofit research organization</p>
-          <h1>Cure A Disease</h1>
-          <p class="lead">An independent nonprofit working toward cures for the diseases medicine has not yet solved.</p>
-          <p><button class="btn solid" type="button" id="heroCta">Create an account</button></p>
-        </div>
-        <div class="art" aria-hidden="false">
-          <svg class="heart" viewBox="0 0 374 390" role="img" aria-label="Cure A Disease logo: a blue line-art anatomical heart"><use href="#logo"/></svg>
-        </div>
-      </div>
-    </section>
+<main class="wrap" id="ledger">
+  <div id="shared" class="banner" hidden></div>
 
-    <section class="mission" id="mission">
-      <div class="wrap">
-        <p class="kicker">Our mission</p>
-        <p class="statement">Cure A Disease is a nonprofit. We exist to find cures for diseases that still have none, and to publish what we learn openly, including what does not work.</p>
+  <section class="card" aria-labelledby="addh">
+    <h2 id="addh">Add a number</h2>
+    <form id="form" autocomplete="off">
+      <div class="grid">
+        <label class="span2">What it is<input id="f-quantity" required placeholder="e.g. Recipient red-cell lifetime"></label>
+        <label>Value<input id="f-value" required placeholder="6.22  or  28%"></label>
+        <label>Unit (optional)<input id="f-unit" placeholder="days"></label>
+        <label class="span2">Source: DOI, PMID, PMCID or link<input id="f-source" placeholder="10.1182/blood-2017-03-772392"></label>
+        <label>Where in the source<input id="f-location" placeholder="Results, Table 2"></label>
+        <label>Evidence you have<select id="f-evidence"></select></label>
+        <label class="span3">Note (optional)<input id="f-note" placeholder="Used as the prior median"></label>
+        <label class="chk"><input type="checkbox" id="f-used" checked> Used in the model</label>
       </div>
-    </section>
-
-    <section class="research" id="research">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Research</h2>
-        </div>
-        <div class="tiles" id="tiles"></div>
+      <div class="actions">
+        <button type="submit" class="primary" id="f-submit">Add and check</button>
+        <button type="button" id="f-cancel" hidden>Cancel edit</button>
+        <span id="f-hint" class="hint">Evidence is your own statement. Pick the strongest level you can honestly claim.</span>
       </div>
-    </section>
-    <section class="contact" id="contact" hidden>
-      <div class="wrap">
-        <div class="sec-head"><h2>Contact our team</h2></div>
-        <div class="c-grid">
-          <p class="c-intro">Send us a message, or tell us which disease you would like us to work on. Messages go to our team only. Please do not include personal health information.</p>
-          <form id="contactForm" novalidate>
-            <div class="seg" role="radiogroup" aria-label="Type of message">
-              <label><input type="radio" name="kind" value="message" checked> General message</label>
-              <label><input type="radio" name="kind" value="disease_request"> Request about a disease</label>
-            </div>
-            <div id="diseaseRow" hidden>
-              <label for="cDisease">Disease</label>
-              <input id="cDisease" maxlength="200" autocomplete="off">
-            </div>
-            <label for="cMsg">Message</label>
-            <textarea id="cMsg" rows="6" maxlength="4000" required></textarea>
-            <div class="two-f">
-              <div><label for="cName">Name <span class="opt">(optional)</span></label><input id="cName" maxlength="120" autocomplete="name"></div>
-              <div><label for="cEmail">Email for a reply <span class="opt">(optional)</span></label><input id="cEmail" type="email" maxlength="200" autocomplete="email"></div>
-            </div>
-            <input id="cTrap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-            <p class="err" id="cErr" role="alert"></p>
-            <button class="btn solid" type="submit" id="cSend">Send message</button>
-          </form>
-        </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="ledh">
+    <div class="bar">
+      <h2 id="ledh">Ledger <span id="count" class="muted"></span></h2>
+      <div class="tools">
+        <button id="b-checkall">Check all</button>
+        <div class="menu"><button id="b-export" aria-haspopup="true">Export</button>
+          <div class="pop" id="pop-export" hidden>
+            <button data-x="csv">CSV</button><button data-x="md">Markdown table</button><button data-x="tex">LaTeX table</button><button data-x="json">JSON</button><button data-x="methods">Methods paragraph (copy)</button>
+          </div></div>
+        <div class="menu"><button id="b-more" aria-haspopup="true">More</button>
+          <div class="pop" id="pop-more" hidden>
+            <button data-m="share">Copy share link</button><button data-m="import">Import CSV or JSON</button><button data-m="example">Load example</button><button data-m="clear" class="danger">Clear all</button>
+          </div></div>
+        <input type="file" id="file" accept=".csv,.json,text/csv,application/json" hidden>
       </div>
-    </section>
-  </div>
+    </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="status" class="hint" role="status" aria-live="polite"></div>
+    <div class="tablewrap">
+      <table id="tbl"><thead><tr><th>Quantity</th><th>Value</th><th>Source</th><th>Evidence</th><th>Automatic check</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" class="empty" hidden>Nothing logged yet. Add a number above, or <button class="link" id="b-example2">load an example</button>.</p>
+    </div>
+  </section>
 
-  <article id="inbox" class="detail" hidden><div class="wrap" id="inboxInner"></div></article>
-
-  <article id="detail" class="detail" hidden><div class="wrap" id="detailInner"></div></article>
+  <section class="card prose">
+    <h2>How the check works</h2>
+    <p>For each row with a source, Traced fetches the record from Europe PMC (or Crossref for DOIs it does not hold) and searches the abstract for your number, including percent and fraction forms. If it is not there and the paper is open access, it searches the full text. It also scores how many words of your quantity name appear near the match, because a number can appear in the right paper for the wrong reason.</p>
+    <p>Traced cannot read paywalled full text, tables that are images, or supplements. "Not found" therefore means not found in the text it could reach. It never changes the evidence level you set.</p>
+    <p class="muted" id="credit"></p>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-top">
-      <a class="brand" href="#/" aria-label="Cure A Disease, home">
-        <svg class="mark" width="28" height="29" viewBox="0 0 374 390" aria-hidden="true"><use href="#logo"/></svg>
-        <span class="word">cure<i>a</i>disease</span>
-      </a>
-      <nav aria-label="Footer"><a href="https://github.com/Ankith-B">GitHub</a></nav>
-    </div>
-    <p class="legal">Cure A Disease is a nonprofit organization. The research described on this site is unproven: it is not FDA approved, has not been tested in humans, and is not medical advice. &copy; 2026 Cure A Disease. All rights reserved. All material on this site, including text, research papers, figures, models, the logo and the name Cure A Disease, is the intellectual property of Cure A Disease (cureadisease.me) and may not be copied, reproduced or redistributed without written permission. Third-party anatomy models are credited where they appear.</p>
-  </div>
-</footer>
-
-<!-- Auth -->
-<dialog id="authDlg" aria-labelledby="authTitle">
-  <div class="m-top">
-    <strong id="authTitle" style="font-family:var(--serif);font-size:1.25rem">Your account</strong>
-    <button class="m-x" id="authClose" aria-label="Close">&times;</button>
-  </div>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="tabLogin" aria-selected="true">Log in</button>
-    <button role="tab" id="tabSignup" aria-selected="false">Sign up</button>
-  </div>
-
-  <form id="loginForm" novalidate>
-    <label for="liId">Email or username</label>
-    <input id="liId" autocomplete="username" required>
-    <label for="liPw">Password</label>
-    <input id="liPw" type="password" autocomplete="current-password" required>
-    <p class="err" id="liErr" role="alert"></p>
-    <button class="btn solid" type="submit">Log in</button>
-  </form>
-
-  <form id="signupForm" novalidate hidden>
-    <label for="suUser">Username</label>
-    <input id="suUser" autocomplete="username" required>
-    <div class="hint">3 to 20 letters, numbers, dots, dashes or underscores.</div>
-    <label for="suEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-    <input id="suEmail" type="email" autocomplete="email">
-    <label for="suPw">Password</label>
-    <input id="suPw" type="password" autocomplete="new-password" required>
-    <div class="hint">At least 8 characters.</div>
-    <label for="suPw2">Confirm password</label>
-    <input id="suPw2" type="password" autocomplete="new-password" required>
-    <p class="err" id="suErr" role="alert"></p>
-    <button class="btn solid" type="submit">Create account</button>
-    <p class="fine">Log in with your username, or with your email if you add one.</p>
-  </form>
-</dialog>
-
+<script src="lib.js"></script>
+<script src="net.js"></script>
 <script src="config.js"></script>
-<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
