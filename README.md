@@ -1,4 +1,4 @@
-# Bioshelf
+# Cure a Disease
 
 Free, static search over biomedical papers (PubMed, PMC, bioRxiv, medRxiv) via the Europe PMC REST API.
 Each result shows the authors' conclusion, study design, subject and sample size (heuristics from the abstract),

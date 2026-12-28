@@ -274,7 +274,7 @@ function exportAs(kind){
   else if(kind==='csv'){mime='text/csv';var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
     out=['title,authors,journal,year,doi,pmid,cited_by,free_full_text,retracted,preprint,key_takeaway'].concat(shelf.map(function(p){return [p.title,p.authors,p.journal,p.year,p.doi,p.pmid,p.cited,p.free,p.retracted,p.preprint,p.take&&p.take.text].map(q).join(',')})).join('\n')}
   else{ext='txt';out=shelf.map(citeLine).join('\n\n')}
-  var b=new Blob([out],{type:mime+';charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bioshelf.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  var b=new Blob([out],{type:mime+';charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cureadisease.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
 }
 
 /* ---------- wiring ---------- */
