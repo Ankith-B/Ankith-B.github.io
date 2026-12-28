@@ -1,86 +1,47 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traced: every number in your paper, linked to its source</title>
-<meta name="description" content="Free, private, in-browser tool that logs each number in your paper or model with its source, checks it against the cited abstract or open full text, and exports the table for your supplement.">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bioshelf: search 40 million biomedical papers, see what matters at a glance</title>
+<meta name="description" content="Free search over PubMed, PMC and bioRxiv/medRxiv preprints. Instantly see retractions, free full text, preprints and linked data. Save a shelf and export BibTeX. No account, no tracking.">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#ledger">Skip to the ledger</a>
-<header class="top">
-  <div class="wrap">
-    <h1>Traced</h1>
-    <p class="lede">Every number in your paper, linked to the line it came from.</p>
-    <p class="pitch">Log each input to a model or analysis with its source. Traced looks the number up in the cited abstract and, when it is open access, the full text. It flags values you marked as read in full text that it cannot find, numbers that appear but in the wrong context, and retracted papers. Export the table for your supplement.</p>
-    <ul class="facts">
-      <li>No account, no ads, no tracking. Your ledger stays in this browser.</li>
-      <li>Network requests go only to Europe PMC and Crossref, for the identifiers you enter.</li>
-      <li>A match is evidence, not proof. You still decide what you read.</li>
-    </ul>
-  </div>
-</header>
-
-<main class="wrap" id="ledger">
-  <div id="shared" class="banner" hidden></div>
-
-  <section class="card" aria-labelledby="addh">
-    <h2 id="addh">Add a number</h2>
-    <form id="form" autocomplete="off">
-      <div class="grid">
-        <label class="span2">What it is<input id="f-quantity" required placeholder="e.g. Recipient red-cell lifetime"></label>
-        <label>Value<input id="f-value" required placeholder="6.22  or  28%"></label>
-        <label>Unit (optional)<input id="f-unit" placeholder="days"></label>
-        <label class="span2">Source: DOI, PMID, PMCID or link<input id="f-source" placeholder="10.1182/blood-2017-03-772392"></label>
-        <label>Where in the source<input id="f-location" placeholder="Results, Table 2"></label>
-        <label>Evidence you have<select id="f-evidence"></select></label>
-        <label class="span3">Note (optional)<input id="f-note" placeholder="Used as the prior median"></label>
-        <label class="chk"><input type="checkbox" id="f-used" checked> Used in the model</label>
-      </div>
-      <div class="actions">
-        <button type="submit" class="primary" id="f-submit">Add and check</button>
-        <button type="button" id="f-cancel" hidden>Cancel edit</button>
-        <span id="f-hint" class="hint">Evidence is your own statement. Pick the strongest level you can honestly claim.</span>
-      </div>
-    </form>
-  </section>
-
-  <section class="card" aria-labelledby="ledh">
-    <div class="bar">
-      <h2 id="ledh">Ledger <span id="count" class="muted"></span></h2>
-      <div class="tools">
-        <button id="b-checkall">Check all</button>
-        <div class="menu"><button id="b-export" aria-haspopup="true">Export</button>
-          <div class="pop" id="pop-export" hidden>
-            <button data-x="csv">CSV</button><button data-x="md">Markdown table</button><button data-x="tex">LaTeX table</button><button data-x="json">JSON</button><button data-x="methods">Methods paragraph (copy)</button>
-          </div></div>
-        <div class="menu"><button id="b-more" aria-haspopup="true">More</button>
-          <div class="pop" id="pop-more" hidden>
-            <button data-m="share">Copy share link</button><button data-m="import">Import CSV or JSON</button><button data-m="example">Load example</button><button data-m="clear" class="danger">Clear all</button>
-          </div></div>
-        <input type="file" id="file" accept=".csv,.json,text/csv,application/json" hidden>
-      </div>
-    </div>
-    <div id="summary" class="summary" aria-live="polite"></div>
-    <div id="status" class="hint" role="status" aria-live="polite"></div>
-    <div class="tablewrap">
-      <table id="tbl"><thead><tr><th>Quantity</th><th>Value</th><th>Source</th><th>Evidence</th><th>Automatic check</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
-      <p id="empty" class="empty" hidden>Nothing logged yet. Add a number above, or <button class="link" id="b-example2">load an example</button>.</p>
-    </div>
-  </section>
-
-  <section class="card prose">
-    <h2>How the check works</h2>
-    <p>For each row with a source, Traced fetches the record from Europe PMC (or Crossref for DOIs it does not hold) and searches the abstract for your number, including percent and fraction forms. If it is not there and the paper is open access, it searches the full text. It also scores how many words of your quantity name appear near the match, because a number can appear in the right paper for the wrong reason.</p>
-    <p>Traced cannot read paywalled full text, tables that are images, or supplements. "Not found" therefore means not found in the text it could reach. It never changes the evidence level you set.</p>
-    <p class="muted" id="credit"></p>
-  </section>
+</head><body>
+<header><div class="wrap">
+<h1>Bio<span>shelf</span></h1>
+<p class="tag">Search 40 million biomedical papers. See retractions, free full text and linked data at a glance.</p>
+<form id="f" role="search">
+<input id="q" type="search" placeholder="e.g. CRISPR sickle cell, Wilson disease ATP7B, gut microbiome and depression" autocomplete="off" aria-label="Search papers">
+<button type="submit">Search</button>
+</form>
+<div class="filters">
+<label><input type="checkbox" id="oa"> Free full text only</label>
+<label><input type="checkbox" id="rev"> Reviews only</label>
+<label><input type="checkbox" id="nopp"> Hide preprints</label>
+<label><input type="checkbox" id="norx" checked> Hide retracted</label>
+<label>Sort <select id="sort"><option value="">Best match</option><option value="CITED desc">Most cited</option><option value="P_PDATE_D desc">Newest</option></select></label>
+<label>From <input id="y1" type="number" min="1900" max="2100" placeholder="year"></label>
+<label>To <input id="y2" type="number" min="1900" max="2100" placeholder="year"></label>
+</div>
+</div></header>
+<main class="wrap">
+<nav class="tabs"><button id="tSearch" class="on">Results</button><button id="tShelf">My shelf <b id="cnt">0</b></button></nav>
+<section id="results"><div id="status" class="status" role="status"></div><ol id="list"></ol><button id="more" hidden>Load more</button></section>
+<section id="shelf" hidden>
+<div class="bar"><button data-ex="bib">BibTeX</button><button data-ex="ris">RIS</button><button data-ex="csv">CSV</button><button data-ex="txt">Plain list</button><button id="clr" class="ghost">Clear shelf</button></div>
+<p class="note">Your shelf is stored only in this browser. Export it to keep it.</p>
+<ol id="slist"></ol>
+</section>
+<section id="empty" class="intro">
+<h2>Try one</h2>
+<p class="chips"><a href="#q=CRISPR%20base%20editing%20liver">CRISPR base editing liver</a><a href="#q=sickle%20cell%20gene%20therapy&oa=1">sickle cell gene therapy</a><a href="#q=PCSK9&rev=1&sort=CITED%20desc">PCSK9 reviews</a><a href="#q=long%20COVID%20mechanisms&nopp=1">long COVID mechanisms</a></p>
+<ul class="why">
+<li><b>Retractions are flagged</b> and hidden by default, so you do not cite a withdrawn paper.</li>
+<li><b>Free full text</b> links come first, including legal author manuscripts.</li>
+<li><b>Preprints are labelled</b> so you know what has not been peer reviewed.</li>
+<li><b>One click to cite.</b> Save papers to a shelf and export BibTeX, RIS or CSV.</li>
+</ul>
+<p class="fine">Data comes live from <a href="https://europepmc.org">Europe PMC</a> (PubMed, PMC, Agricola, bioRxiv, medRxiv and more). Bioshelf stores nothing on a server and sets no cookies.</p>
+</section>
 </main>
-
-<script src="lib.js"></script>
-<script src="net.js"></script>
-<script src="config.js"></script>
+<footer class="wrap">Bioshelf is free and open source. Search results are not medical advice.</footer>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
