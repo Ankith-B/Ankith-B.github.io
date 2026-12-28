@@ -1,5 +1,8 @@
 # Bioshelf
 
-Free, static search over biomedical papers (PubMed, PMC, bioRxiv, medRxiv) using the Europe PMC REST API.
-Flags retractions, preprints and free full text; save papers to a local shelf and export BibTeX, RIS or CSV.
-No account, no tracking, no server. MIT licensed.
+Free, static search over biomedical papers (PubMed, PMC, bioRxiv, medRxiv) via the Europe PMC REST API.
+Each result shows the authors' conclusion, study design, subject and sample size (heuristics from the abstract),
+flags retractions and preprints, and lets you ask questions across selected abstracts.
+
+Ask uses your own Anthropic API key, stored in your browser and sent only to api.anthropic.com.
+Without a key, "Copy as prompt" builds a ready prompt for any chatbot. No server, no cookies, no analytics. MIT.

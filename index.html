@@ -1,47 +1,61 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bioshelf: search 40 million biomedical papers, see what matters at a glance</title>
-<meta name="description" content="Free search over PubMed, PMC and bioRxiv/medRxiv preprints. Instantly see retractions, free full text, preprints and linked data. Save a shelf and export BibTeX. No account, no tracking.">
+<title>Bioshelf: search biomedical papers, see what they show, ask questions</title>
+<meta name="description" content="Search 40 million biomedical papers. See each paper's key finding, study design and sample size at a glance, spot retractions, and ask questions across papers. No account, no tracking.">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header><div class="wrap">
-<h1>Bio<span>shelf</span></h1>
-<p class="tag">Search 40 million biomedical papers. See retractions, free full text and linked data at a glance.</p>
+<header class="top"><div class="wrap">
+<div class="brandrow"><a class="brand" href="./">Bio<span>shelf</span></a>
+<nav class="tabs"><button id="tSearch" class="on">Search</button><button id="tShelf">Shelf <b id="cnt">0</b></button></nav></div>
+<h1 id="hero">Find the paper. See what it shows. Ask it questions.</h1>
 <form id="f" role="search">
-<input id="q" type="search" placeholder="e.g. CRISPR sickle cell, Wilson disease ATP7B, gut microbiome and depression" autocomplete="off" aria-label="Search papers">
+<input id="q" type="search" placeholder="Search 40 million papers: CRISPR sickle cell, ATP7B Wilson disease, gut microbiome depression" autocomplete="off" aria-label="Search papers">
 <button type="submit">Search</button>
 </form>
 <div class="filters">
-<label><input type="checkbox" id="oa"> Free full text only</label>
-<label><input type="checkbox" id="rev"> Reviews only</label>
-<label><input type="checkbox" id="nopp"> Hide preprints</label>
-<label><input type="checkbox" id="norx" checked> Hide retracted</label>
-<label>Sort <select id="sort"><option value="">Best match</option><option value="CITED desc">Most cited</option><option value="P_PDATE_D desc">Newest</option></select></label>
-<label>From <input id="y1" type="number" min="1900" max="2100" placeholder="year"></label>
-<label>To <input id="y2" type="number" min="1900" max="2100" placeholder="year"></label>
+<label class="tg"><input type="checkbox" id="oa"><span>Free full text</span></label>
+<label class="tg"><input type="checkbox" id="rev"><span>Reviews</span></label>
+<label class="tg"><input type="checkbox" id="nopp"><span>No preprints</span></label>
+<label class="tg"><input type="checkbox" id="norx" checked><span>Hide retracted</span></label>
+<label class="sel">Sort <select id="sort"><option value="">Best match</option><option value="CITED desc">Most cited</option><option value="P_PDATE_D desc">Newest</option></select></label>
+<label class="sel">Years <input id="y1" type="number" min="1900" max="2100" placeholder="from"> <input id="y2" type="number" min="1900" max="2100" placeholder="to"></label>
 </div>
 </div></header>
-<main class="wrap">
-<nav class="tabs"><button id="tSearch" class="on">Results</button><button id="tShelf">My shelf <b id="cnt">0</b></button></nav>
-<section id="results"><div id="status" class="status" role="status"></div><ol id="list"></ol><button id="more" hidden>Load more</button></section>
+<div class="wrap layout">
+<main>
+<section id="results"><div id="status" class="status" role="status"></div><ol id="list"></ol><button id="more" class="sec" hidden>Load more</button></section>
 <section id="shelf" hidden>
-<div class="bar"><button data-ex="bib">BibTeX</button><button data-ex="ris">RIS</button><button data-ex="csv">CSV</button><button data-ex="txt">Plain list</button><button id="clr" class="ghost">Clear shelf</button></div>
-<p class="note">Your shelf is stored only in this browser. Export it to keep it.</p>
+<div class="bar"><button class="sec" data-ex="bib">BibTeX</button><button class="sec" data-ex="ris">RIS</button><button class="sec" data-ex="csv">CSV</button><button class="sec" data-ex="txt">Plain list</button><button id="clr" class="sec">Clear shelf</button></div>
+<p class="note">Your shelf lives only in this browser. Export it to keep it.</p>
 <ol id="slist"></ol>
 </section>
 <section id="empty" class="intro">
-<h2>Try one</h2>
-<p class="chips"><a href="#q=CRISPR%20base%20editing%20liver">CRISPR base editing liver</a><a href="#q=sickle%20cell%20gene%20therapy&oa=1">sickle cell gene therapy</a><a href="#q=PCSK9&rev=1&sort=CITED%20desc">PCSK9 reviews</a><a href="#q=long%20COVID%20mechanisms&nopp=1">long COVID mechanisms</a></p>
-<ul class="why">
-<li><b>Retractions are flagged</b> and hidden by default, so you do not cite a withdrawn paper.</li>
-<li><b>Free full text</b> links come first, including legal author manuscripts.</li>
-<li><b>Preprints are labelled</b> so you know what has not been peer reviewed.</li>
-<li><b>One click to cite.</b> Save papers to a shelf and export BibTeX, RIS or CSV.</li>
-</ul>
-<p class="fine">Data comes live from <a href="https://europepmc.org">Europe PMC</a> (PubMed, PMC, Agricola, bioRxiv, medRxiv and more). Bioshelf stores nothing on a server and sets no cookies.</p>
+<div class="tiles">
+<div><h3>See what it shows</h3><p>Every result carries the authors' conclusion, study design, human or animal, and sample size, pulled from the abstract.</p></div>
+<div><h3>Trust what you cite</h3><p>Retracted papers are flagged and hidden. Preprints are labelled. Free full text is one click away.</p></div>
+<div><h3>Ask across papers</h3><p>Pick papers, ask a question, get an answer that cites them. Bring your own Anthropic key, or copy a ready prompt.</p></div>
+</div>
+<p class="try">Try: <a href="#q=CRISPR%20base%20editing%20liver">CRISPR base editing liver</a><a href="#q=sickle%20cell%20gene%20therapy&oa=1">sickle cell gene therapy</a><a href="#q=PCSK9&rev=1&sort=CITED%20desc">PCSK9 reviews</a><a href="#q=long%20COVID%20mechanisms&nopp=1">long COVID mechanisms</a></p>
 </section>
 </main>
-<footer class="wrap">Bioshelf is free and open source. Search results are not medical advice.</footer>
+<aside id="ask" aria-label="Ask about papers">
+<div class="ah"><h2>Ask about papers</h2><button id="askClose" class="x" aria-label="Close">×</button></div>
+<div id="ctxBox"><div class="lab">Papers in context <span id="ctxN">0</span>/12</div><ul id="ctxList"></ul><p id="ctxHint" class="note">Press “+ Ask” on any paper. With none picked, the first 8 results are used.</p></div>
+<div id="chat" aria-live="polite"></div>
+<div class="quick" id="quick"></div>
+<form id="qf"><textarea id="qa" rows="2" placeholder="e.g. Which of these used human patients? What are the main limitations?"></textarea><div class="qrow"><button type="submit" id="send">Ask</button><button type="button" id="cp" class="sec">Copy as prompt</button></div></form>
+<details id="set"><summary>Settings: Anthropic API key</summary>
+<p class="note">Answers come from Claude using only the abstracts shown. Your key stays in this browser and is sent only to api.anthropic.com. You pay Anthropic directly (a question usually costs a cent or two). Use a key with a spend limit. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key</a>.</p>
+<input id="key" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key">
+<label class="tg"><input type="checkbox" id="rem"><span>Remember on this device</span></label>
+<label class="sel">Model <select id="model"><option value="claude-opus-5-5">Opus 5.5 (best)</option><option value="claude-sonnet-5-5">Sonnet 5.5 (cheaper)</option><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option></select></label>
+<button type="button" id="forget" class="sec">Forget key</button>
+</details>
+<p class="note">Answers use abstracts only and can be wrong. Check the paper. Not medical advice.</p>
+</aside>
+</div>
+<button id="fab" class="fab">Ask AI <b id="fabN">0</b></button>
+<footer class="wrap">Bioshelf is free and open source. Data: <a href="https://europepmc.org">Europe PMC</a> (PubMed, PMC, bioRxiv, medRxiv). No cookies, no analytics.</footer>
 <script src="app.js"></script>
 </body></html>
